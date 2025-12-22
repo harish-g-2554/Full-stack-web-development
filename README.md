@@ -2,26 +2,10 @@
 
 ## Overview
 
-This project implements a **rule-based content classification system** that maps noisy, user-generated story content into a **strict, predefined fiction taxonomy**.  
-The system prioritizes **story context over user tags**, avoids forced classifications, and guarantees that outputs always conform to the given taxonomy.
-
-The design emphasizes **correctness, explainability, and rule clarity**, rather than relying on opaque machine learning models.
+This project implements a **rule-based content classification system** that maps noisy, user-generated story content into a **strict, predefined fiction taxonomy**. The system prioritizes **story context over user tags**, avoids forced classifications, and guarantees that outputs always conform to the given taxonomy. The design emphasizes **correctness, explainability, and rule clarity**, rather than relying on opaque machine learning models.
 
 ---
 
-## Assessment Objective
-
-The goal of this assignment is to:
-
-- Map short story snippets to **valid sub-genres** from a fixed taxonomy
-- Handle **misleading or incorrect user tags**
-- Correctly identify and reject **non-fiction content**
-- Never hallucinate categories outside the taxonomy
-- Provide **clear reasoning** for every decision
-
-This implementation is built explicitly to satisfy those constraints.
-
----
 
 ## Quick Start
 
@@ -43,11 +27,11 @@ This will:
 ## Project Structure
 
 ```
-pratilipi/
+The Adaptive Taxonomy Mapper/
 ├── adaptive_taxonomy_mapper.py   # Main inference engine
 ├── taxonomy.json                 # Fixed taxonomy (authoritative)
 ├── test_cases.json               # Provided assessment cases
-├── SYSTEM_DESIGN.md              # Design decisions & scalability discussion
+├── SYSTEM_DESIGN.pdf              # Design decisions & scalability discussion
 ├── README.md                     # Project documentation
 └── reasoning_log.json            # Generated output (optional)
 ```
@@ -130,38 +114,6 @@ This approach was chosen to:
 
 ---
 
-## Expected Results (Assessment Alignment)
-
-| Case | Expected Outcome |
-|------|------------------|
-| 1    | Enemies-to-Lovers |
-| 2    | Espionage |
-| 3    | Gothic |
-| 4    | Cyberpunk |
-| 5    | Legal Thriller |
-| 6    | UNMAPPED (Non-fiction) |
-| 7    | Second Chance |
-| 8    | Hard Sci-Fi |
-| 9    | Slasher |
-| 10   | UNMAPPED (Recipe) |
-
-The system is designed to match these outcomes based on **contextual reasoning**, not tag matching.
-
----
-
-## Why This Design
-
-This solution intentionally avoids end-to-end ML classification in favor of:
-
-- Clear rule precedence
-- Auditable decisions
-- Deterministic behavior
-- Easy taxonomy extension
-- Low operational complexity
-
-These trade-offs mirror real-world recommendation and moderation systems where **correctness and control** matter more than raw model complexity.
-
----
 
 ## Extending the System
 
